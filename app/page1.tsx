@@ -1,5 +1,8 @@
 "use client";
 
+// delete this
+// backup home page
+
 import { useRouter } from "next/navigation";
 import { authClient } from "@/lib/auth-client";
 

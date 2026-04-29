@@ -13,7 +13,7 @@ export async function proxy(request: NextRequest) {
   const isAuthRoute = authRoutes.includes(pathname);
 
   if (!session && !isAuthRoute) {
-    return NextResponse.redirect(new URL("/home", request.url));
+    return NextResponse.redirect(new URL("/", request.url));
   }
 
   if (session && isAuthRoute) {
@@ -24,5 +24,5 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/", "/temp", "/abc", "/auth/login", "/auth/register"],
+  matcher: ["/abc"],
 };
