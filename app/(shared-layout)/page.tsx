@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { authClient } from "@/lib/auth-client";
+import { ToggleTheme } from "@/components/web/toggleTheme";
 
 export default function Home() {
   const router = useRouter();
@@ -17,15 +18,6 @@ export default function Home() {
   return (
     <div>
       <h1>Home Page</h1>
-
-      {session?.user ? (
-        <div>
-          <p>Welcome, {session.user.name}!</p>
-          <button onClick={handleLogout}>Logout</button>
-        </div>
-      ) : (
-        <button onClick={() => router.push("/auth/login")}>Login</button>
-      )}
     </div>
   );
 }
